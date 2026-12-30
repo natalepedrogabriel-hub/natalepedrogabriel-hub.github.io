@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pedro Natale</title>
+<meta name="claude:search" content="Site pessoal e portfólio de Pedro Natale em forma de mesa de trabalho vista de cima. Cada objeto (celular, caderno, bandeja, crachá, livro, etiqueta, caixa de ovos) é um projeto: dá para arrastar pela mesa e clicar para abrir. Fundo azul elétrico, nome gigante no topo, uma breve descrição e objetos coloridos que surgem ao descer a página. Ver em lista abre um móvel amarelo com uma gaveta por assunto; cada gaveta guarda os objetos dos projetos.">
+<meta name="description" content="Pedro Natale: produtos com IA, negócios digitais e ideias.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233249e0'/%3E%3Ctext x='16' y='23' font-family='Arial' font-weight='700' font-size='20' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+<meta property="og:title" content="Pedro Natale">
+<meta property="og:description" content="Produtos com IA, negócios digitais e ideias.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@450;600;800&display=swap">
+<style>
+:root{--ink:#f3f2ef;--dark:#17181a;--blue:#5b74ff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:dark;background:#1e2fa8;color:var(--ink);font:450 17px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h2,h3{line-height:1.02;font-weight:600;letter-spacing:-.035em;text-wrap:balance}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+:focus-visible{outline:3px solid var(--blue);outline-offset:4px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#mesa{background:radial-gradient(120% 900px at 22% 0,#4f68ff,#3249e0 60%,#3249e0);background-color:#3249e0;overflow-x:clip}
+.topo{display:flex;justify-content:space-between;align-items:center;gap:8px 24px;padding:10px max(2.4vw,16px)}
+.topo button,.base button{min-height:44px}.topo div{display:flex;gap:22px}
+.topo button:hover,.base button:hover{text-decoration:underline;text-underline-offset:5px}
+h1{margin-top:clamp(6px,1.5vw,22px);text-align:center;font-weight:600;font-size:17.4vw;line-height:.92;letter-spacing:-.055em;white-space:nowrap;color:#fff}
+#mesa :focus-visible{outline-color:#fff}
+.desc{padding:clamp(22px,3vw,40px) max(2.4vw,16px) 0;font-size:clamp(20px,2.3vw,30px);line-height:1.32;letter-spacing:-.015em;max-width:calc(34em + 5vw);text-wrap:pretty}
+#obs{position:relative;margin-top:clamp(20px,3vw,44px);user-select:none;-webkit-user-select:none}
+.base{display:flex;justify-content:center;padding:10px 16px 34px}
+.ob{position:absolute;left:0;top:0;touch-action:pan-y;cursor:grab}
+.ob.pega{cursor:grabbing}
+.ob svg,#ficha svg{display:block;width:100%;height:auto;overflow:visible}
+.in{display:block;opacity:0;transition:scale .18s}
+.viu .in{opacity:1;animation:cai .6s cubic-bezier(.2,.9,.3,1.15) backwards}
+@keyframes cai{from{opacity:0;transform:translateY(70px) scale(.8)}}
+.ob:hover .in{scale:1.04}.ob.pega .in{scale:1.09}
+.sb{transform:translate(7px,10px);opacity:.38;transition:transform .18s,opacity .18s}
+.ob.pega .sb{transform:translate(20px,28px);opacity:.24}
+svg text{font-family:"Hanken Grotesk",system-ui,sans-serif;font-weight:800;letter-spacing:-.03em}
+@media(max-width:679px){h1{font-size:30vw;line-height:.86}h1 span{display:block}}
+</style>
+<main id="mesa">
+<div class="topo"><button id="b-sobre" type="button">Sobre</button><div><button id="b-lista" type="button">Ver em lista</button><button id="b-contrate" type="button">Contrate</button></div></div>
+<h1><span>Pedro</span> <span>Natale</span></h1>
+<p class="desc">Este site é a minha mesa de trabalho. Cada objeto é um projeto que criei, entre produtos com inteligência artificial, negócios digitais e ferramentas. Clique em um para conhecer, ou arraste para brincar.</p>
+<div id="obs"></div>
+<style>
+#desca{position:fixed;left:50%;bottom:20px;translate:-50% 0;z-index:70;display:flex;align-items:center;gap:10px;min-height:52px;padding:0 24px 0 20px;border-radius:26px;background:#fff;color:#1e2fa8;font-weight:600;white-space:nowrap;box-shadow:0 8px 24px #0b155866;transition:opacity .3s,translate .3s,visibility .3s}
+#desca.some{opacity:0;translate:-50% 30px;visibility:hidden}
+#desca svg{width:20px;height:20px;animation:pula 1.4s ease-in-out infinite}
+@keyframes pula{0%,100%{transform:translateY(-3px)}50%{transform:translateY(4px)}}
+</style>
+<button id="desca" type="button"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v14M4 11l6 6 6-6"/></svg>Desça para ver os projetos</button>
+<div class="base"><button id="b-arrumar" type="button">Arrumar a mesa</button></div>
+</main>
+
+<style>
+#movel{min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;background:linear-gradient(#4f68ff,#3249e0)}
+#movel .topo{position:static;pointer-events:auto}
+#b-casa{display:flex;align-items:center;gap:10px}#b-casa svg{width:26px;height:26px}
+.comoda{width:min(820px,100% - 32px);margin:auto auto 0;position:relative;z-index:1}
+.comoda h2{font-size:clamp(68px,15vw,150px);line-height:.72;letter-spacing:-.055em;color:#fff;padding:26px 0 0 clamp(10px,3vw,30px);position:relative;z-index:2;pointer-events:none}
+.tampo{height:22px;margin:0 -12px;border-radius:5px 5px 2px 2px;background:linear-gradient(#ffe08a,#f5bd35);position:relative;z-index:1}
+.corpo-m{background:#d9981a;padding:14px;display:grid;gap:12px;border-radius:0 0 6px 6px;box-shadow:inset 0 14px 14px -8px #7a4f0066}
+.gav{background:#5b3a07;border-radius:4px}
+.dentro{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1)}
+.dentro>div{overflow:hidden;visibility:hidden;transition:visibility .45s}
+.aberta .dentro{grid-template-rows:1fr}.aberta .dentro>div{visibility:visible}
+.fundo{display:flex;flex-wrap:wrap;justify-content:center;align-items:end;gap:20px clamp(24px,7vw,80px);padding:34px 20px 22px;background:linear-gradient(#3a2403,#6e480c 70%,#8a5c12);border-radius:4px 4px 0 0;box-shadow:inset 0 22px 22px -10px #0009,inset 18px 0 18px -12px #0007,inset -18px 0 18px -12px #0007}
+.peca{display:grid;justify-items:center;gap:14px;font-weight:600;font-size:16px;line-height:1.2;max-width:200px;color:#fff}
+.peca svg{display:block;width:auto;height:clamp(120px,24vw,168px);max-width:200px;overflow:visible;transition:transform .2s}
+.peca.baixa svg{height:auto;width:clamp(150px,34vw,198px)}
+.peca:hover svg{transform:translateY(-8px) rotate(-2deg)}.peca:hover{text-decoration:underline;text-underline-offset:4px}
+.frente{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:clamp(76px,11.5svh,104px);padding:12px clamp(16px,4vw,34px);text-align:left;color:#5a3408;background:linear-gradient(#ffd766,#fbc43c);border-radius:4px;box-shadow:inset 0 2px #fff6,0 4px 0 #a87108;transition:transform .3s,box-shadow .3s}
+.frente b{font-size:clamp(23px,4.4vw,36px);font-weight:600;letter-spacing:-.035em;line-height:1.05}
+.frente:hover{background:linear-gradient(#ffe08a,#ffcd4d)}
+.frente i{flex:none;width:clamp(64px,14vw,120px);height:16px;border-radius:8px;background:linear-gradient(#5a5c62,#17181a);box-shadow:0 6px 0 -1px #a8710880}
+.aberta .frente{transform:scale(1.025);box-shadow:inset 0 2px #fff6,0 12px 16px #4a2e0088}
+.pes{display:flex;justify-content:space-between;padding:0 34px}.pes i{width:26px;height:40px;background:linear-gradient(90deg,#b87d10,#8a5c0a);clip-path:polygon(0 0,100% 0,78% 100%,22% 100%)}
+.chao{height:clamp(56px,9svh,90px);margin-top:-22px;background:#1b2a99;display:grid;place-items:end center;padding:0 16px 12px;text-align:center}
+</style>
+<section id="movel" hidden aria-labelledby="t-movel">
+<div class="topo"><button id="b-casa" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.500 1.500 11.500l1.700 2L4.500 12.400V21h5.700v-6h3.600v6h5.700v-8.600l1.300 1.100 1.700-2z"/></svg>Voltar à mesa</button><button id="b-contrate2" type="button">Contrate</button></div>
+<div class="comoda"><h2 id="t-movel">Projetos</h2><div class="tampo"></div><div class="corpo-m" id="gavetas-lista"></div><div class="pes" aria-hidden="true"><i></i><i></i></div></div>
+<div class="chao">Clique numa gaveta para abrir.</div>
+</section>
+
+<style>
+dialog{color-scheme:light;border:0;padding:0;margin:0 0 0 auto;width:min(620px,100%);max-width:none;height:100dvh;max-height:none;background:#f3f2ef;color:var(--dark);overflow:auto}
+dialog::backdrop{background:#0009}dialog[open]{animation:entra .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes entra{from{transform:translateX(60px);opacity:0}}
+.fecha{position:sticky;top:0;z-index:2;display:flex;justify-content:flex-end;height:0}
+.fecha button{flex:none;margin:12px 16px;height:48px;padding:0 20px;border-radius:24px;background:var(--dark);color:#fff;font-weight:600}
+#ficha .arte{display:grid;place-items:center;height:min(42dvh,380px);background:var(--c,#d9d8d3);padding:34px}
+#ficha .arte svg{width:auto;height:min(32dvh,290px);max-width:80vw}
+.corpo{padding:32px clamp(20px,5vw,44px) 48px;display:grid;gap:18px}
+.corpo h2{font-size:clamp(40px,8vw,64px)}.corpo h3{font-size:26px;letter-spacing:-.02em}
+.corpo>p{font-size:20px;line-height:1.45}.corpo>.st{font-weight:600;font-size:17px}.corpo>.st+p{font-size:24px;line-height:1.35;letter-spacing:-.01em}.corpo>.st~p+p{font-size:18px;line-height:1.55}
+.liga{display:flex;flex-wrap:wrap;gap:10px;align-items:center;border-top:1px solid #17181a33;padding-top:18px;margin-top:8px}
+.liga button,.cta{min-height:46px;padding:0 18px;border-radius:23px;background:var(--dark);color:#fff;font-weight:600;justify-self:start}
+.cta{background:#3048dc}a.cta{display:flex;align-items:center;text-decoration:none}
+.corpo section{display:grid;gap:8px}
+</style>
+<dialog id="ficha" aria-labelledby="tit"><div class="fecha"><button type="button" id="b-fechar">Fechar</button></div><div id="cont"></div></dialog>
+
+<script>
+{
+// ===== EDITE AQUI =====
+const EMAIL = ""; // preencha entre as aspas
+// texto: use \n para separar parágrafos
+// link: cole o endereço do GitHub ou Instagram entre as aspas e o botão aparece sozinho
+const PROJETOS = [
+ {id:"fone",nome:"Recepcionista Virtual",assunto:"Atendimento e vendas",status:"Disponível",cor:"#c9d4ff",texto:"Uma recepcionista com inteligência artificial que atende clínicas pelo WhatsApp: responde pacientes, agenda consultas e envia lembretes.\nFoi pensada para clínicas pequenas e médias de odontologia, estética, psicologia e fisioterapia, em que a mesma pessoa costuma cuidar do balcão, do telefone e das mensagens ao mesmo tempo.\nA diferença para os robôs comuns está na conversa. Em vez de um menu fixo do tipo \"digite 1\", ela entende o que o paciente escreveu e responde de acordo."},
+ {id:"etiqueta",nome:"Família Feliz Ofertas",assunto:"Atendimento e vendas",status:"No ar",cor:"#ffd2c4",texto:"Um grupo de promoções no WhatsApp para famílias que querem gastar menos sem perder tempo procurando.\nA gente pesquisa os preços e manda as ofertas prontas no grupo. O primeiro foco é o material escolar, na época em que a lista pesa mais no bolso.\nOs links são de afiliado: quando alguém compra por eles, o projeto recebe uma comissão da loja. Nas redes: @familiafelizofertas."},
+ {id:"calculadora",nome:"Vende+",assunto:"Atendimento e vendas",status:"No Instagram",link:"https://www.instagram.com/vendemais.digital",cor:"#d9cdfa",texto:"Gestão de tráfego pago para negócios que querem vender mais com anúncios online.\nTráfego pago é usar anúncios para levar a empresa até quem tem interesse no que ela vende. É diferente de só impulsionar um post: a campanha tem objetivo, público definido e acompanhamento dos resultados.\nA proposta é atendimento próximo, linguagem simples, foco no retorno do investimento e planos acessíveis."},
+ {id:"pente",nome:"Agendaê",assunto:"Atendimento e vendas",status:"Protótipo",link:"",cor:"#cfe3f2",texto:"Fila e agenda online para barbearias. O cliente acompanha a própria vez pelo celular, sem precisar criar conta.\nNa barbearia, ele escaneia um QR Code, escolhe o serviço e o barbeiro e entra na fila. A tela mostra a posição e o tempo estimado, e avisa quando chega a vez. Quem prefere hora marcada agenda pelo mesmo site.\nCada barbearia decide se trabalha com fila, com agenda ou com as duas. O barbeiro chama, inicia e finaliza os atendimentos em um painel próprio, e o dono acompanha tudo com relatórios."},
+ {id:"caderno",nome:"Inclui",assunto:"Educação",status:"Protótipo",cor:"#bfe6df",texto:"Uma plataforma com IA que ajuda escolas a acompanhar alunos com necessidades educacionais específicas.\nCada aluno tem um perfil com histórico, atividades e análises. A escola envia laudos e avaliações, e a IA separa o resumo e os pontos principais. O arquivo original é descartado, não fica guardado.\nCoordenação, professores e responsáveis têm acessos diferentes. A família vê apenas o perfil e as atividades, e a coordenação decide o que liberar para ela."},
+ {id:"fichas",nome:"EstudaFácil",assunto:"Educação",status:"Protótipo",cor:"#ffe39a",texto:"Um app de estudos com IA para alunos com dificuldade na escola, no estilo dos aplicativos de idiomas: um pouco por dia.\nEle junta notas, lições e anotações dos professores em um só lugar. Com isso, mostra onde o aluno está errando e monta uma rotina de estudo para ele.\nA proposta inclui exercícios diários, vídeos e materiais públicos indicados pela IA, e simulados feitos a partir do conteúdo que o professor marcou para a prova."},
+ {id:"game",nome:"DuoIA",assunto:"Educação",status:"Protótipo",link:"",cor:"#bcd0ff",texto:"Um curso de inteligência artificial em português, em lições de poucos minutos, do básico ao profissional.\nTudo começa com um diagnóstico, que mostra o ponto de partida de cada pessoa. Depois ela segue uma trilha de unidades, responde exercícios e revisa o que errou.\nPara criar o hábito, o app tem visual de jogo, meta diária e ofensiva, que conta os dias seguidos de estudo. Também mostra em que horário a pessoa costuma ir melhor. Os guias são araras brasileiras."},
+ {id:"bandeja",nome:"Buffet Pro",assunto:"Equipes",status:"Protótipo",cor:"#c8463c",texto:"Um sistema web para buffets e empresas de eventos organizarem suas equipes.\nO gestor cadastra os colaboradores e os eventos, monta a equipe de cada festa e acompanha quem chegou. No dia, a presença é registrada em uma tela de check-in simples, sem precisar criar conta.\nA ideia veio da prática: eu trabalho em eventos e conheço de perto a correria de montar uma equipe."},
+ {id:"cracha",nome:"Assistente de RH",assunto:"Equipes",status:"Protótipo",cor:"#a9b7ff",texto:"Um assistente com IA que ajuda empresas a encontrar, entre muitos currículos, os candidatos que mais combinam com a vaga.\nA empresa cadastra o cargo, os requisitos e o salário, e escolhe os critérios que mais importam. O sistema lê os currículos guardados na pasta da empresa e monta um ranking.\nA IA só organiza a fila. Ela não entra em contato nem marca entrevista: a escolha continua com as pessoas. Como função extra, o projeto prevê gerar treinamentos para quem for contratado."},
+ {id:"livro",nome:"Social Media Turbo",assunto:"Conteúdo",status:"Protótipo",cor:"#dccbf5",texto:"Um pacote de prompts contra o bloqueio criativo, para quem precisa criar conteúdo para redes sociais.\nPrompts são os pedidos que se faz a uma inteligência artificial. Com eles prontos, a pessoa não começa da tela em branco: escolhe um, adapta ao seu negócio e parte de uma primeira ideia.\nO material foi montado como um PDF completo, na Edição 2026."},
+ {id:"ukulele",nome:"Harmonia Viva",assunto:"Música",status:"No Instagram",link:"https://www.instagram.com/harmoniavivaofc",cor:"#f3d9c9",texto:"Um projeto de ensino de música, com aulas online e presenciais.\nO conteúdo fala bastante com quem tem criança em casa: por que a música faz bem na infância, motivos para começar pelo ukulele e a história do instrumento.\nA ideia é aproximar mais gente da música e formar uma comunidade em volta dela."},
+ {id:"casa",nome:"Sistema da Casa",assunto:"Casa",status:"Em breve no GitHub",link:"",cor:"#ffd3de",texto:"Um sistema para dividir as tarefas de casa entre quem mora junto, sem ninguém precisar ficar cobrando.\nCada tarefa tem espaço, dificuldade, frequência e responsável. O quadro mostra o que é para hoje, e cada pessoa vê também só as suas tarefas. Não vai dar? Dá para trocar com alguém.\nPara manter o ritmo, existe a ofensiva: uma sequência de dias cumpridos, individual e da casa toda. Se surgir um imprevisto, dá para pedir o congelamento, e todos precisam aceitar."},
+ {id:"ovos",nome:"Contém Ovos",assunto:"Skills",status:"Skill, em breve no GitHub",link:"",cor:"#8fb3c9",texto:"Uma skill para o Claude que funciona como um verificador do óbvio.\nO nome vem do aviso \"contém ovos\" na caixa de ovos: parece desnecessário, mas alguém achou importante avisar. Em qualquer trabalho, o que é óbvio para quem fez pode não ser para quem lê.\nA skill analisa textos, vídeos, PDFs, páginas e projetos, e entrega um relatório com dois lados: o óbvio que faltou dizer e o óbvio que está sobrando. Ela aponta, mas não altera o material."}
+];
+// ===== FIM DA EDIÇÃO =====
+
+const $=i=>document.getElementById(i);
+const defs=`<defs>
+<linearGradient id="luz" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".28"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".2"/></linearGradient>
+<linearGradient id="aco" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fbfbfa"/><stop offset=".35" stop-color="#b9bcc0"/><stop offset=".55" stop-color="#eceded"/><stop offset="1" stop-color="#8b8f95"/></linearGradient>
+<radialGradient id="ovo" cx=".38" cy=".32" r=".75"><stop stop-color="#fffaf2"/><stop offset=".55" stop-color="#f1d5b8"/><stop offset="1" stop-color="#b98a66"/></radialGradient>
+<radialGradient id="cafe" cx=".4" cy=".35" r=".7"><stop stop-color="#7a4a2b"/><stop offset="1" stop-color="#2e180c"/></radialGradient></defs>`;
+document.body.insertAdjacentHTML("afterbegin",`<svg width="0" height="0" style="position:absolute" aria-hidden="true">${defs}</svg>`);
+
+// "Sobre mim" escrito com bolhas de espuma no café
+const espuma=()=>{
+ const L=[["0111000001000000000000","1000000001000000000000","1000001101110010100110","0110010011001011001001","0001010011001010001111","0001010011001010001000","1110001101110010000111"],
+ ["0000001000000","0000000000000","1101001011010","1010101010101","1010101010101","1010101010101","1010101010101"]];
+ let n=7;const al=()=>(n=n*16807%2147483647)/2147483647,P=5.2;let h="";
+ const bolha=(x,y,r)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="#f6dfc0"/><circle cx="${(x-r*.3).toFixed(1)}" cy="${(y-r*.35).toFixed(1)}" r="${(r*.38).toFixed(1)}" fill="#fff"/>`;
+ L.forEach((l,k)=>l.forEach((f,i)=>[...f].forEach((c,j)=>{if(c==="1")h+=bolha(85-(f.length-1)*P/2+j*P+al()*.6-.3,49+k*42+i*P+al()*.6-.3,2.4+al()*.7)})));
+ for(const[x,y,r]of[[38,128,3.4],[45,136,2.2],[34,119,1.8],[132,122,3.2],[126,131,2],[138,113,1.700],[104,30,2.6],[112,34,1.700],[84,148,2.4],[91,151,1.500]])h+=bolha(x,y,r);
+ return h;
+};
+// arte: [largura, altura, silhueta da sombra, desenho]
+const ovo=(x,y)=>`<circle cx="${x}" cy="${y}" r="29" fill="#4c6675"/><ellipse cx="${x}" cy="${y}" rx="22" ry="24" fill="url(#ovo)"/>`;
+const ARTE={
+fone:[136,250,`<rect width="136" height="250" rx="24"/>`,`<rect width="136" height="250" rx="24" fill="#0c0d0f"/><rect x="1.5" y="1.5" width="133" height="247" rx="23" fill="none" stroke="#7d8188" stroke-width="2"/><rect x="8" y="8" width="120" height="234" rx="17" fill="#e8ecff"/><path d="M8 25a17 17 0 0 1 17-17h86a17 17 0 0 1 17 17v25H8z" fill="#3048dc"/><rect x="48" y="14" width="40" height="9" rx="4.500" fill="#0c0d0f"/><circle cx="26" cy="37" r="8" fill="#fff"/><path d="M40 33h52v7H40z" fill="#fff" opacity=".7"/><rect x="14" y="62" width="106" height="50" rx="12" fill="#fff"/><text x="22" y="83" font-size="14" fill="#17181a">Recepcionista</text><text x="22" y="101" font-size="14" fill="#17181a">Virtual</text><rect x="46" y="122" width="74" height="28" rx="12" fill="#8fa1ff"/><path d="M58 133h48v6H58z" fill="#17181a" opacity=".5"/><rect x="14" y="160" width="84" height="40" rx="12" fill="#fff"/><path d="M24 171h60v6H24zM24 184h38v6H24z" fill="#17181a" opacity=".3"/><rect x="14" y="212" width="108" height="20" rx="10" fill="#fff"/><path d="M96 8h15a17 17 0 0 1 17 17v90z" fill="#fff" opacity=".18"/>`],
+caderno:[176,226,`<rect width="176" height="226" rx="9"/>`,`<rect x="6" y="5" width="170" height="221" rx="7" fill="#e9e6dc"/><rect width="172" height="222" rx="9" fill="#12897c"/><circle cx="64" cy="58" r="20" fill="#ffc83d"/><rect x="98" y="38" width="40" height="40" fill="#ff8d73"/><path d="M44 124 64 86l20 38z" fill="#fff"/><path d="M98 124a20 20 0 0 1 40 0z" fill="#a9b7ff"/><path d="M98 104a20 20 0 0 1 40 0z" fill="#ffc83d"/><text x="42" y="176" font-size="40" fill="#fff">Inclui</text><rect width="26" height="222" rx="9" fill="#0b5d54"/><path d="M26 0h3v222h-3z" fill="#000" opacity=".2"/><path d="M156 0h8v222h-8z" fill="#0a4841"/><rect width="172" height="222" rx="9" fill="url(#luz)"/>`],
+fichas:[204,146,`<rect x="6" y="8" width="192" height="130" rx="6" transform="rotate(-5 100 70)"/><rect x="4" y="8" width="196" height="130" rx="6"/>`,`<rect x="6" y="8" width="192" height="130" rx="6" fill="#ffc83d" transform="rotate(-6 100 70)"/><rect x="6" y="8" width="192" height="130" rx="6" fill="#ff8d73" transform="rotate(4 100 70)"/><rect x="4" y="6" width="196" height="132" rx="6" fill="#fffdf6"/><path d="M4 36h196" stroke="#ff6a4d" stroke-width="2"/><path d="M4 62h196M4 88h196M4 114h196" stroke="#8fa1ff" opacity=".55"/><text x="18" y="74" font-size="39" fill="#17181a">Estuda</text><text x="18" y="112" font-size="39" fill="#17181a">Fácil</text><path d="m138 92 14 15 28-38" fill="none" stroke="#12897c" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>`],
+bandeja:[220,220,`<circle cx="110" cy="110" r="110"/>`,`<circle cx="110" cy="110" r="110" fill="url(#aco)"/><circle cx="110" cy="110" r="101" fill="#90949a"/><circle cx="110" cy="111" r="98" fill="url(#aco)"/><circle cx="110" cy="110" r="84" fill="none" stroke="#fff" opacity=".6"/><g transform="rotate(12 110 110)"><rect x="54" y="57" width="118" height="118" fill="#000" opacity=".22"/><rect x="50" y="50" width="118" height="118" fill="#fffaf0"/><rect x="57" y="57" width="104" height="104" fill="none" stroke="#c8463c" stroke-width="3"/><text x="109" y="104" font-size="33" text-anchor="middle" fill="#c8463c">Buffet</text><text x="109" y="137" font-size="33" text-anchor="middle" fill="#c8463c">Pro</text></g>`],
+cracha:[150,236,`<rect y="46" width="150" height="190" rx="13"/><path d="M58-6h34v60H58z"/>`,`<path d="M46-14 66 40h18L104-14H88L75 20 62-14z" fill="#ffc83d"/><path d="M88-14h16L84 40h-9V20z" fill="#d99a16"/><rect x="64" y="34" width="22" height="24" rx="5" fill="url(#aco)"/><rect y="46" width="150" height="190" rx="13" fill="#fff"/><rect x="55" y="56" width="40" height="8" rx="4" fill="#2a2b2f"/><rect x="36" y="76" width="78" height="82" rx="8" fill="#a9b7ff"/><circle cx="75" cy="106" r="16" fill="#17181a"/><path d="M45 158a30 30 0 0 1 60 0z" fill="#17181a"/><text x="75" y="184" font-size="23" text-anchor="middle" fill="#17181a">Assistente</text><text x="75" y="207" font-size="23" text-anchor="middle" fill="#17181a">de RH</text><path d="M0 218h150v5a13 13 0 0 1-13 13H13a13 13 0 0 1-13-13z" fill="#ffc83d"/><path d="M96 46h41a13 13 0 0 1 13 13v66z" fill="#a9b7ff" opacity=".25"/>`],
+livro:[166,232,`<rect width="172" height="236" rx="5"/>`,`<rect x="5" y="5" width="167" height="231" rx="4" fill="#24113d"/><rect x="5" y="4" width="163" height="228" fill="#f0e9da"/><rect width="164" height="228" rx="5" fill="#2c1152"/><path d="M118 20 78 78h27l-10 44 44-62h-27z" fill="#f0c354"/><text x="24" y="158" font-size="31" fill="#f0c354">Social</text><text x="24" y="186" font-size="31" fill="#f0c354">Media</text><text x="24" y="214" font-size="31" fill="#f0c354">Turbo</text><path d="M11 0h4v228h-4z" fill="#000" opacity=".28"/><rect width="164" height="228" rx="5" fill="url(#luz)"/>`],
+etiqueta:[220,126,`<path d="M0 63 38 4h174a8 8 0 0 1 8 8v102a8 8 0 0 1-8 8H38z"/>`,`<path d="M30 63C-6 40-10-6 22-18S64 6 30 63" fill="none" stroke="#e9dcc3" stroke-width="3"/><path d="M0 63 38 4h174a8 8 0 0 1 8 8v102a8 8 0 0 1-8 8H38z" fill="#ff5a3c"/><circle cx="32" cy="63" r="12" fill="#e9dcc3"/><circle cx="32" cy="63" r="7" fill="#2c42cf"/><text x="56" y="44" font-size="30" fill="#fff">Família</text><text x="56" y="74" font-size="30" fill="#fff">Feliz</text><text x="56" y="104" font-size="30" fill="#ffe39a">Ofertas</text><path d="M196 88 180 71a9 9 0 0 1 16-9 9 9 0 0 1 16 9z" fill="#ffe39a"/><path d="M0 63 38 4h174a8 8 0 0 1 8 8v102a8 8 0 0 1-8 8H38z" fill="url(#luz)"/>`],
+ovos:[232,176,`<rect width="232" height="176" rx="16"/>`,`<rect width="232" height="176" rx="16" fill="#6f8d9e"/><rect x="5" y="5" width="222" height="130" rx="13" fill="#5d7b8c"/>${[40,91,142,193].map(x=>ovo(x,39)+ovo(x,100)).join("")}<path d="M0 136h232v24a16 16 0 0 1-16 16H16a16 16 0 0 1-16-16z" fill="#fff3d6"/><text x="116" y="166" font-size="31" text-anchor="middle" fill="#17181a">Contém Ovos</text>`],
+game:[206,122,`<rect width="206" height="122" rx="34"/>`,`<rect width="206" height="122" rx="34" fill="#c48c00"/><rect width="206" height="116" rx="33" fill="#ffc20e"/><rect x="46" y="12" width="114" height="92" rx="11" fill="#17202b"/><rect x="52" y="18" width="102" height="80" rx="6" fill="#0c3f9f"/><path d="M66 82q18-16 34 0t42-10" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="1 7" stroke-linecap="round"/><circle cx="66" cy="82" r="7" fill="#3fc774"/><circle cx="100" cy="82" r="7" fill="#ffc20e"/><circle cx="141" cy="72" r="7" fill="#ff5a50"/><text x="103" y="58" font-size="35" text-anchor="middle" fill="#fff">DuoIA</text><path d="M18 48h10v10h10v10H28v10H18V68H8V58h10z" fill="#17202b"/><circle cx="183" cy="48" r="9.500" fill="#d5302b"/><circle cx="176" cy="76" r="9.500" fill="#14803f"/><rect width="206" height="116" rx="33" fill="url(#luz)" opacity=".7"/>`],
+ukulele:[140,254,`<path d="M52 0h36l4 38H79v60c25 2 39 12 39 28 0 16-10 20-8 30 4 10 28 16 28 46 0 32-26 48-68 48S2 234 2 202c0-30 24-36 28-46 2-10-8-14-8-30 0-16 14-26 39-28V38H48z"/>`,`${[8,25].map(y=>`<rect x="37" y="${y}" width="15" height="8" rx="4" fill="#d5d7da"/><rect x="88" y="${y}" width="15" height="8" rx="4" fill="#d5d7da"/>`).join("")}<path d="M52 0h36l4 34-10 8H58l-10-8z" fill="#16305c"/><path d="M70 96c30 0 48 10 48 30 0 16-10 20-8 30 4 10 28 16 28 46 0 32-26 48-68 48S2 234 2 202c0-30 24-36 28-46 2-10-8-14-8-30 0-20 18-30 48-30z" fill="#a90623"/><path d="M70 96c30 0 48 10 48 28 0 16-10 20-8 30 4 10 28 16 28 44 0 32-26 47-68 47S2 230 2 198c0-28 24-34 28-44 2-10-8-14-8-30 0-18 18-28 48-28z" fill="#ee0a32"/><circle cx="70" cy="137" r="19" fill="#efece4"/><circle cx="70" cy="137" r="15" fill="#16203a"/><path d="M60 40h20v82H60z" fill="#16305c"/><path d="M60 52h20M60 64h20M60 76h20M60 88h20M60 100h20M60 111h20" stroke="#efece4" stroke-width="1.500"/><rect x="48" y="168" width="44" height="9" rx="3" fill="#16305c"/><path d="M63 12v160M68 8v164M73 8v164M78 12v160" stroke="#fff" stroke-width="1" opacity=".85"/><text x="70" y="201" font-size="22" text-anchor="middle" fill="#fff">Harmonia</text><text x="70" y="223" font-size="22" text-anchor="middle" fill="#fff">Viva</text><path d="M70 96c30 0 48 10 48 28 0 16-10 20-8 30 4 10 28 16 28 44 0 32-26 47-68 47S2 230 2 198c0-28 24-34 28-44 2-10-8-14-8-30 0-18 18-28 48-28z" fill="url(#luz)" opacity=".8"/>`],
+calculadora:[156,226,`<rect width="156" height="226" rx="18"/>`,`<rect width="156" height="226" rx="18" fill="#c9c5d6"/><rect width="156" height="220" rx="18" fill="#f8f7fb"/><rect x="12" y="12" width="132" height="86" rx="10" fill="#6a45d8"/><path d="M12 72 76 12h58a10 10 0 0 1 10 10v66a10 10 0 0 1-10 10H22a10 10 0 0 1-10-10z" fill="#fff" opacity=".07"/><text x="22" y="46" font-size="32" fill="#fff">Vende+</text><path d="M24 78h13v10H24zM43 72h13v16H43zM62 66h13v22H62zM81 60h13v28H81z" fill="#c9b8ff"/><path d="M118 54l17 18h-10v16h-14V72h-10z" fill="#fff"/>${[0,1,2].map(l=>[0,1,2].map(c=>`<rect x="${12+c*34}" y="${110+l*34}" width="28" height="27" rx="7" fill="#d5d1e2"/><rect x="${12+c*34}" y="${110+l*34}" width="28" height="24" rx="7" fill="#ebe8f3"/>`).join("")).join("")}<rect x="114" y="110" width="30" height="27" rx="7" fill="#17181a"/><rect x="114" y="144" width="30" height="61" rx="7" fill="#4a2bab"/><rect x="114" y="144" width="30" height="57" rx="7" fill="#7d59ea"/><path d="M129 163v20M119 173h20" stroke="#fff" stroke-width="5" stroke-linecap="round"/><rect width="156" height="220" rx="18" fill="url(#luz)" opacity=".5"/>`],
+pente:[236,102,`<path d="M14 0h208a14 14 0 0 1 14 14v42H0V14A14 14 0 0 1 14 0zM4 50h11v44a5.5 5.5 0 0 1-11 0zM20.0 50h6v40a3.0 3.0 0 0 1-6 0zM29.6 50h6v40a3.0 3.0 0 0 1-6 0zM39.2 50h6v40a3.0 3.0 0 0 1-6 0zM48.8 50h6v40a3.0 3.0 0 0 1-6 0zM58.4 50h6v40a3.0 3.0 0 0 1-6 0zM68.0 50h6v40a3.0 3.0 0 0 1-6 0zM77.6 50h6v40a3.0 3.0 0 0 1-6 0zM87.2 50h6v40a3.0 3.0 0 0 1-6 0zM96.8 50h6v40a3.0 3.0 0 0 1-6 0zM106.39999999999999 50h6v40a3.0 3.0 0 0 1-6 0zM116.0 50h6v40a3.0 3.0 0 0 1-6 0zM125.6 50h6v40a3.0 3.0 0 0 1-6 0zM136.0 50h3.6v40a1.8 1.8 0 0 1-3.6 0zM142.6 50h3.6v40a1.8 1.8 0 0 1-3.6 0zM149.2 50h3.6v40a1.8 1.8 0 0 1-3.6 0zM155.8 50h3.6v40a1.8 1.8 0 0 1-3.6 0zM162.4 50h3.6v40a1.8 1.8 0 0 1-3.6 0zM169.0 50h3.6v40a1.8 1.8 0 0 1-3.6 0zM175.6 50h3.6v40a1.8 1.8 0 0 1-3.6 0zM182.2 50h3.6v40a1.8 1.8 0 0 1-3.6 0zM188.8 50h3.6v40a1.8 1.8 0 0 1-3.6 0zM195.4 50h3.6v40a1.8 1.8 0 0 1-3.6 0zM202.0 50h3.6v40a1.8 1.8 0 0 1-3.6 0zM208.6 50h3.6v40a1.8 1.8 0 0 1-3.6 0zM215.2 50h3.6v40a1.8 1.8 0 0 1-3.6 0zM222 50h10v44a5.0 5.0 0 0 1-10 0z"/>`,`<path d="M4 50h11v44a5.5 5.5 0 0 1-11 0zM20.0 50h6v40a3.0 3.0 0 0 1-6 0zM29.6 50h6v40a3.0 3.0 0 0 1-6 0zM39.2 50h6v40a3.0 3.0 0 0 1-6 0zM48.8 50h6v40a3.0 3.0 0 0 1-6 0zM58.4 50h6v40a3.0 3.0 0 0 1-6 0zM68.0 50h6v40a3.0 3.0 0 0 1-6 0zM77.6 50h6v40a3.0 3.0 0 0 1-6 0zM87.2 50h6v40a3.0 3.0 0 0 1-6 0zM96.8 50h6v40a3.0 3.0 0 0 1-6 0zM106.39999999999999 50h6v40a3.0 3.0 0 0 1-6 0zM116.0 50h6v40a3.0 3.0 0 0 1-6 0zM125.6 50h6v40a3.0 3.0 0 0 1-6 0zM136.0 50h3.6v40a1.8 1.8 0 0 1-3.6 0zM142.6 50h3.6v40a1.8 1.8 0 0 1-3.6 0zM149.2 50h3.6v40a1.8 1.8 0 0 1-3.6 0zM155.8 50h3.6v40a1.8 1.8 0 0 1-3.6 0zM162.4 50h3.6v40a1.8 1.8 0 0 1-3.6 0zM169.0 50h3.6v40a1.8 1.8 0 0 1-3.6 0zM175.6 50h3.6v40a1.8 1.8 0 0 1-3.6 0zM182.2 50h3.6v40a1.8 1.8 0 0 1-3.6 0zM188.8 50h3.6v40a1.8 1.8 0 0 1-3.6 0zM195.4 50h3.6v40a1.8 1.8 0 0 1-3.6 0zM202.0 50h3.6v40a1.8 1.8 0 0 1-3.6 0zM208.6 50h3.6v40a1.8 1.8 0 0 1-3.6 0zM215.2 50h3.6v40a1.8 1.8 0 0 1-3.6 0zM222 50h10v44a5.0 5.0 0 0 1-10 0z" fill="#0d0e10"/><path d="M14 0h208a14 14 0 0 1 14 14v42H0V14A14 14 0 0 1 14 0z" fill="#1d1f23"/><path d="M14 0h208a14 14 0 0 1 14 14H0A14 14 0 0 1 14 0z" fill="#fff" opacity=".13"/><path d="M0 14A14 14 0 0 1 14 0h26v56H0z" fill="#fff"/><path d="M0 22 22 0h13L0 35zM0 48 40 8v13L5 56H0zM18 56 40 34v13l-9 9z" fill="#ee3a3a"/><text x="138" y="40" font-size="40" text-anchor="middle" fill="#fff">Agendaê</text>`],
+casa:[150,212,`<path d="M75 74 150 128v76a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8v-76z"/><circle cx="75" cy="38" r="30" fill="none" stroke="#000" stroke-width="7"/>`,`<g transform="rotate(38 75 38)"><path d="M69 60h12v64l-6 7-6-7z" fill="url(#aco)"/><path d="M81 92h12v8H81zM81 108h9v8h-9z" fill="#b9bcc0"/><circle cx="75" cy="58" r="17" fill="url(#aco)"/><circle cx="75" cy="53" r="6" fill="#3249e0"/></g><path d="M75 74 150 128v76a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8v-76z" fill="#ff9fb8"/><path d="M75 74 150 128v14L75 88 0 142v-14z" fill="#e8587d"/><circle cx="75" cy="104" r="8" fill="#3249e0"/><circle cx="75" cy="104" r="9" fill="none" stroke="#fff" stroke-width="3"/><circle cx="75" cy="38" r="30" fill="none" stroke="#d5d7da" stroke-width="7"/><path d="M75 68V98" stroke="#d5d7da" stroke-width="6" stroke-linecap="round"/><text x="75" y="158" font-size="29" text-anchor="middle" fill="#4a0f22">Sistema</text><text x="75" y="188" font-size="29" text-anchor="middle" fill="#4a0f22">da Casa</text>`],
+carta:[214,140,`<rect width="214" height="140" rx="5"/>`,`<rect width="214" height="140" rx="5" fill="#f6f4ee"/><path d="M0 5 107 82 214 5v-1a5 5 0 0 0-5-4H5a5 5 0 0 0-5 4z" fill="#000" opacity=".12"/><path d="M0 4a5 5 0 0 1 5-4h204a5 5 0 0 1 5 4L107 76z" fill="#e4e1d7"/><circle cx="107" cy="70" r="17" fill="#3048dc"/><path d="m99 70 6 6 11-13" fill="none" stroke="#fff" stroke-width="4"/><text x="107" y="122" font-size="35" text-anchor="middle" fill="#3048dc">Contrate</text>`],
+cafe:[190,170,`<circle cx="84" cy="85" r="84"/><rect x="146" y="66" width="46" height="38" rx="18" transform="rotate(-34 84 85)"/>`,`<g transform="rotate(-34 84 85)"><rect x="142" y="65" width="52" height="40" rx="19" fill="#d9d6cd"/><rect x="152" y="76" width="30" height="18" rx="9" fill="#3249e0"/></g><circle cx="84" cy="85" r="84" fill="#f3f2ef"/><circle cx="84" cy="85" r="75" fill="#c9c6bc"/><circle cx="85" cy="87" r="72" fill="url(#cafe)"/><path d="M27 66a60 60 0 0 1 40-38" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".25"/>${espuma()}`]
+};
+const svg=id=>{const[w,h,s,d]=ARTE[id];return`<svg viewBox="0 0 ${w} ${h}" aria-hidden="true"><g class="sb" fill="#000">${s}</g>${d}</svg>`};
+// ordem de criação: o mais recente primeiro. Projeto novo entra no começo da lista.
+const ORDEM=[["game"],["pente"],["ovos"],["casa"],["etiqueta"],["cracha"],["fichas"],["livro"],["fone"],["bandeja"],["caderno"],["calculadora"],["ukulele"],["cafe"],["carta"]];
+const lugar=p=>ORDEM.findIndex(q=>q[0]===p.id);PROJETOS.sort((a,b)=>lugar(a)-lugar(b));
+const NOMES={carta:"Contrate",cafe:"Sobre mim"};
+const obs=ORDEM.map(([id],i)=>{
+ const el=document.createElement("button");el.type="button";el.className="ob";el.dataset.id=id;
+ el.setAttribute("aria-label",NOMES[id]||PROJETOS.find(p=>p.id===id).nome);
+ el.innerHTML=`<span class="in">${svg(id)}</span>`;
+ $("obs").append(el);return{id,el,i,r:0,x:0,y:0,vx:0,vy:0,mexeu:false};
+});
+const mesa=$("mesa"),area=$("obs");let W=0,H=0,topo=1;
+const poe=o=>{o.el.style.transform=`translate(${o.x-o.w/2}px,${o.y-o.h/2}px) rotate(${o.r}deg)`};
+const limita=o=>{o.x=Math.max(30,Math.min(W-30,o.x));o.y=Math.max(20,Math.min(H-30,o.y))};
+// sorteio fixo: a bagunça é sempre a mesma a cada visita
+let sem=23;const sorte=()=>(sem=sem*48271%2147483647)/2147483647;for(let i=0;i<5;i++)sorte();
+for(const o of obs){
+ o.jx=sorte()*2-1;o.jy=sorte()*2-1;o.t=.84+sorte()*.3;
+ o.r=(o.i%2?1:-1)*(5+sorte()*13);if(o.id==="cafe")o.r=-9;
+}
+const arruma=tudo=>{
+ if(!area.clientWidth)return;
+ const ow=W||1,oh=H||1;W=area.clientWidth;
+ const cel=W<620,larg=Math.min(W-(cel?12:40),1300),esc=larg/(cel?2:3)*(cel?.76:.74)/232,passo=(cel?205:235)*esc;
+ const linhas=cel?[2,1,2,2,1]:[3,2],pos=[];
+ for(let k=0,l=0;k<obs.length;l++){
+  const n=Math.min(linhas[l%linhas.length],obs.length-k),lado=n===1?(l%2?-.17:.17)*larg:0;
+  for(let c=0;c<n;c++,k++){
+   const o=obs[k],a=ARTE[o.id],g=Math.abs(o.r)*Math.PI/180,w=a[0]*esc*o.t,h=a[1]*esc*o.t,f=12*esc;
+   pos.push({o,w,h,mw:(w*Math.cos(g)+h*Math.sin(g))/2+f,mh:(h*Math.cos(g)+w*Math.sin(g))/2+f,
+    x:W/2-larg/2+larg*(c+.5)/n+lado+o.jx*larg*(cel?.05:.055),y:passo*(l+.6)+o.jy*passo*.3});
+  }
+ }
+ // afasta os que se encostam, até ninguém ficar em cima de ninguém
+ for(let v=0;v<400;v++){
+  let mexeu=false;
+  for(let i=0;i<pos.length;i++)for(let k=i+1;k<pos.length;k++){
+   const p=pos[i],q=pos[k],dx=p.mw+q.mw-Math.abs(q.x-p.x),dy=p.mh+q.mh-Math.abs(q.y-p.y);
+   if(dx<=0||dy<=0)continue;mexeu=true;
+   if(dx<dy*.6&&v<250){const d=(dx/2+.5)*(q.x<p.x?-1:1);p.x-=d;q.x+=d}else{const d=(dy/2+.5)*(q.y<p.y?-1:1);p.y-=d;q.y+=d}
+  }
+  for(const p of pos)p.x=Math.max(p.mw,Math.min(W-p.mw,p.x));
+  if(!mexeu)break;
+ }
+ const cima=Math.min(...pos.map(p=>p.y-p.mh));
+ H=Math.ceil(Math.max(...pos.map(p=>p.y+p.mh))-cima+24);area.style.height=H+"px";
+ for(const p of pos){
+  const o=p.o;o.w=p.w;o.h=p.h;o.el.style.width=o.w+"px";
+  if(tudo||!o.mexeu){o.x=p.x;o.y=p.y-cima;o.mexeu=false}else{o.x*=W/ow;o.y*=H/oh;limita(o)}
+  poe(o);
+ }
+};
+const roMesa=new ResizeObserver(()=>{if(area.clientWidth!==W)arruma(false)});roMesa.observe(area);arruma(true);
+// objetos surgem conforme a página desce
+const ioObs=new IntersectionObserver(v=>v.forEach(e=>{if(e.isIntersecting){e.target.classList.add("viu");ioObs.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
+for(const o of obs)ioObs.observe(o.el);
+const calmo=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const desliza=o=>{
+ if(o.preso||calmo)return;o.vx*=.84;o.vy*=.84;o.x+=o.vx;o.y+=o.vy;limita(o);poe(o);
+ if(Math.hypot(o.vx,o.vy)>.3)requestAnimationFrame(()=>desliza(o));
+};
+for(const o of obs){
+ let sx,sy,lx,ly,andou=false;
+ o.el.addEventListener("pointerdown",e=>{
+  if(e.button)return;o.el.setPointerCapture(e.pointerId);o.preso=true;andou=false;sx=lx=e.clientX;sy=ly=e.clientY;o.vx=o.vy=0;
+  o.el.style.zIndex=Math.min(++topo,50);if(topo>50){topo=10;for(const q of obs)if(q!==o)q.el.style.zIndex=1}
+  o.el.classList.add("pega");
+ });
+ o.el.addEventListener("pointermove",e=>{
+  if(!o.preso)return;if(Math.hypot(e.clientX-sx,e.clientY-sy)>6)andou=true;if(!andou)return;
+  o.vx=e.clientX-lx;o.vy=e.clientY-ly;o.x+=o.vx;o.y+=o.vy;lx=e.clientX;ly=e.clientY;o.mexeu=true;limita(o);poe(o);
+ });
+ const solta=()=>{if(!o.preso)return;o.preso=false;o.el.classList.remove("pega");if(andou)desliza(o)};
+ o.el.addEventListener("pointerup",solta);o.el.addEventListener("pointercancel",solta);
+ o.el.addEventListener("click",e=>{if(andou&&e.detail){andou=false;return}abre(o.id)});
+ o.el.addEventListener("keydown",e=>{
+  const d={ArrowLeft:[-20,0],ArrowRight:[20,0],ArrowUp:[0,-20],ArrowDown:[0,20]}[e.key];
+  if(d){e.preventDefault();o.x+=d[0];o.y+=d[1];o.mexeu=true;limita(o);poe(o)}
+ });
+}
+const dlg=$("ficha"),cont=$("cont");
+const mostra=h=>{cont.innerHTML=h;if(!dlg.open)dlg.showModal();dlg.scrollTop=0};
+const arte=(id,cor)=>`<div class="arte" style="--c:${cor}">${svg(id)}</div>`;
+const falar=EMAIL?`<p>Me escreva: <a href="mailto:${EMAIL}">${EMAIL}</a></p>`:`<p>Meu e-mail de contato entra aqui em breve.</p>`;
+const abre=id=>{
+ if(id==="carta")return mostra(arte("carta","#a9b7ff")+`<div class="corpo"><h2 id="tit">Contrate</h2><section><h3>Atendimento com IA</h3><p>Respostas no WhatsApp, agendamento e lembretes automáticos. Foco em clínicas de pequeno e médio porte.</p></section><section><h3>Sistemas sob medida</h3><p>Ferramentas web para tirar da planilha e do papel a rotina da sua equipe.</p></section><section><h3>Parceria em projetos</h3><p>Gostou de uma ideia daqui e quer testar, investir ou construir junto? Vamos conversar.</p></section>${falar}</div>`);
+ if(id==="cafe")return mostra(arte("cafe","#d8c3b0")+`<div class="corpo"><h2 id="tit">Sobre mim</h2><p>Sou o Pedro. Estudo Administração, trabalho com marketing e uso inteligência artificial para transformar problemas do dia a dia em produtos.</p><p>Muitos dos meus projetos nasceram de rotinas que conheço de perto: escola, eventos e atendimento.</p><button type="button" class="cta" data-abre="carta">Contrate</button></div>`);
+ const p=PROJETOS.find(q=>q.id===id),irmaos=PROJETOS.filter(q=>q.assunto===p.assunto&&q!==p);
+ mostra(arte(id,p.cor)+`<div class="corpo"><h2 id="tit">${p.nome}</h2><p class="st">${p.status}</p>${p.texto.split("\n").map(t=>`<p>${t}</p>`).join("")}${p.link?`<a class="cta" href="${p.link}">Ver no ${p.link.includes("instagram")?"Instagram":"GitHub"}</a>`:""}${irmaos.length?`<div class="liga">Também em ${p.assunto}: ${irmaos.map(q=>`<button type="button" data-abre="${q.id}">${q.nome}</button>`).join("")}</div>`:""}</div>`);
+};
+// móvel de gavetas: uma gaveta por assunto
+$("gavetas-lista").innerHTML=[...new Set(PROJETOS.map(p=>p.assunto))].map((a,i)=>`<div class="gav"><div class="dentro" id="gav-${i}"><div><div class="fundo">${PROJETOS.filter(p=>p.assunto===a).map(p=>`<button type="button" class="peca${ARTE[p.id][0]>ARTE[p.id][1]?" baixa":""}" data-abre="${p.id}" aria-label="${p.nome}, ${p.status}">${svg(p.id)}${p.status}</button>`).join("")}</div></div></div><button type="button" class="frente" aria-expanded="false" aria-controls="gav-${i}"><b>${a}</b><i></i></button></div>`).join("");
+$("gavetas-lista").addEventListener("click",e=>{
+ const f=e.target.closest(".frente"),q=e.target.closest("[data-abre]");
+ if(f)f.setAttribute("aria-expanded",f.parentNode.classList.toggle("aberta"));
+ if(q)abre(q.dataset.abre);
+});
+const pagina=()=>{const g=location.hash==="#gavetas";$("movel").hidden=!g;mesa.hidden=g;scrollTo(0,0)};
+addEventListener("hashchange",pagina);pagina();
+$("b-casa").addEventListener("click",()=>{location.hash="mesa-inicial"});
+$("b-contrate2").addEventListener("click",()=>abre("carta"));
+cont.addEventListener("click",e=>{const b=e.target.closest("[data-abre]");if(b)abre(b.dataset.abre)});
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+$("b-fechar").addEventListener("click",()=>dlg.close());
+$("b-lista").addEventListener("click",()=>{location.hash="gavetas"});
+$("b-sobre").addEventListener("click",()=>abre("cafe"));
+$("b-contrate").addEventListener("click",()=>abre("carta"));
+const seta=()=>$("desca").classList.toggle("some",scrollY>60);
+addEventListener("scroll",seta,{passive:true});seta();
+$("desca").addEventListener("click",()=>area.scrollIntoView({behavior:calmo?"auto":"smooth"}));
+$("b-arrumar").addEventListener("click",()=>arruma(true));
+}
+</script>
+</body>
+</html>
